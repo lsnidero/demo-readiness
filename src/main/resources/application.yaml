@@ -1,0 +1,34 @@
+server:
+  address: 0.0.0.0
+  port: 9080
+
+spring:
+  application:
+    name: demo
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/demosb
+    username: demosb
+    password: demosb
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,startup
+  endpoint:
+    health:
+      show-details: ALWAYS
+      group:
+        readiness:
+          include: db,diskSpace
+        liveness:
+          include: diskSpace
+  health:
+    defaults:
+      enabled: false
+    db:
+      enabled: true
+    diskspace:
+      enabled: true
